@@ -7,6 +7,7 @@ module.exports = {
     popup: path.join(__dirname, 'src/index.js'),
     service_worker: path.join(__dirname, 'src/background'),
     content: path.join(__dirname, 'src/content'),
+    injected: path.join(__dirname, 'src/injected'),
   },
   output: {
     path: path.join(__dirname, '/build'),
@@ -58,7 +59,7 @@ module.exports = {
     new HtmlWebpackPlugin({
       template: 'public/index.html',
       filename: 'index.html',
-      excludeChunks: ['service_worker', 'content'],
+      excludeChunks: ['service_worker', 'content', 'injected'],
     }),
     new CopyWebpackPlugin({
       patterns: [
