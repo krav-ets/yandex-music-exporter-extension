@@ -1,6 +1,6 @@
 {
-  "name": "Extension name",
-  "description": "Description",
+  "name": "Yandex Music Playlist Exporter",
+  "description": "Collects raw Yandex Music playlist and track API responses for export.",
   "version": "1.0",
   "manifest_version": 3,
   "icons": {
@@ -10,17 +10,40 @@
       "128":"icons/128.png"
   },
   "action": {
-    "default_popup": "index.html",
-    "default_title": "extension name"
+    "default_title": "Yandex Music Playlist Exporter"
   },
-  "permissions": [],
+  "permissions": ["activeTab", "downloads", "storage", "tabs", "unlimitedStorage"],
+  "host_permissions": [
+    "https://music.yandex.ru/*",
+    "https://*.music.yandex.ru/*",
+    "https://music.yandex.com/*",
+    "https://*.music.yandex.com/*"
+  ],
   "background":{
     "service_worker": "js/service_worker.js"
   },
   "content_scripts": [
     {
-      "matches": ["<all_urls>"],
-      "js": ["js/content.js"]
+      "matches": [
+        "https://music.yandex.ru/*",
+        "https://*.music.yandex.ru/*",
+        "https://music.yandex.com/*",
+        "https://*.music.yandex.com/*"
+      ],
+      "js": ["js/injected.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://music.yandex.ru/*",
+        "https://*.music.yandex.ru/*",
+        "https://music.yandex.com/*",
+        "https://*.music.yandex.com/*"
+      ],
+      "js": ["js/content.js"],
+      "run_at": "document_start",
+      "world": "ISOLATED"
     }
   ]
 }
